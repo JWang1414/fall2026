@@ -1,3 +1,29 @@
+# Universality and Experiments
+Here is where the textbook provides its definition of *unimodal*. It is defined as map which is smooth, concave down, and a single maximum.
+
+For the first example, we look at the sine map $x_{n+1}=r\sin(\pi x_{n})$. Comparing the orbit map for the sine map and the logistic map, you will find that they look shockingly similar
+
+![[Pasted image 20261128145839.png]]
+Notably, the qualitative dynamics of both systems appears to be identical.
+
+Furthermore, we find that the same convergence rate appears no matter what unimodal map is iterated. The Feigenbaum ratio:
+$$
+	\delta=\lim_{ n \to \infty } \frac{r_{n}-r_{n-1}}{r_{n+1}-r_{n}} = 4.669\dots
+$$
+It essentially states that if $\Delta_{n}=r_{n}-r_{n-1}$ is the distance between two consecutive bifurcation values, then $\Delta_{n} /\Delta_{n+1}\to\delta$ as $n\to \infty$.
+
+![[Pasted image 20261128152425.png]]
+Bifurcations labelled according to $\Delta_{n}$ and $d_{n}$.
+
+There is also a scaling in the $x$ direction. If $d_{n}$ is the distance from $x_{m}$ to the nearest point in a $2_{n}$-cycle, then
+$$
+	\frac{d_{n}}{d_{n+1}} \to \alpha=-2.5029\dots
+$$
+Where $x_{m}$ is the maximum of $f$.
+
+- These constants can be seen arising in convection rolls, and the Rossler system. Both of which were briefly discussed in class.
+---
+# Class notes
 Last time we re-wrote the logistic map $x_{n+1}=rx_{n}(1-x_{n})$ to the new variables $z$ and $\lambda$ where
 $$
 	\lambda=\frac{r^{2}}{4}-\frac{r}{2}
