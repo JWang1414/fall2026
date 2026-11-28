@@ -10,6 +10,9 @@ As more possible orbits appear, there is a "self-similarity" between the orbits.
 - The fixed points will also appear closer and closer to 1/2
 - It is very challenging to get a grasp of this concept without a graphical representation
 
+![[Pasted image 20261128144005.png]]
+A depiction of the self-similarities in unimodal maps about the fixed points. These figures study the case where the fixed point at $x_{m}$ is a superstable fixed point (so $\lambda=(\partial f /\partial x)_{x=x^*}=0$)
+
 We will leverage the self similarity in the birth of the $2^{n}$ cycles $\forall n=1, 2,\dots$ and their tendency to appear closer and closer to 1/2.
 
 For our logistic equation we have:
@@ -25,6 +28,9 @@ $$
 	z_{n+1}=\frac{r(r-2)}{4}-z^{2}_{n} = \frac{r^{2}}{4} - \frac{r}{2} - z^{2}_{n} = \lambda-z^{2}_{n}
 $$
 We have defined $\lambda=r^{2} /4-r /2$.
+
+![[Pasted image 20261128144154.png]]
+A graphical depiction of the re-scaling. Essentially, what we are doing is zooming further and further into the fixed point, and applying an adjustment so it looks the same every time. Because of this self-similarity, we can use the same mechanisms to repeat the process over and over.
 
 Notice that in these variables $x_{n}=1 /2$ is equivalent to $z_{n}=0$. In this space, we pass $r=3$ at $\lambda=3 /4$. This is the regime we are interested in, because it is where the period doubling begins.
 
