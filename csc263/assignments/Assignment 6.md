@@ -104,3 +104,99 @@ To verify if $G$ is indeed empty at the termination of the algorithm, it will ta
 $$
 	O(n+m) + O(n) + O(n+m) + O(n) \in O(n+m)
 $$
+# Question 3
+---
+1.
+I will solve this problem using a modified version of Kruskal's algorithm. The vertices will be represented with a tree/disjoint set structure, and the damaged roads sorted inside of a min-heap.
+- Note: assume the tree structure is using the weighted union heuristic and path compression
+
+Begin by building a spanning forest containing all the undamaged roads, and a list of the damaged roads $D$. This can be done by searching through every edge in $R$. If some edge $(u, v)$ has zero cost, then union $u$ and $v$, and add $(u, v)$ to the list of MST edges. Otherwise, add the road to $D$.
+
+$D$ should now contain all $k$ of the damaged roads. Build a min heap out of $D$, and extract the roads out of $D$ until it is empty. This can be done identically to Kruskal's algorithm. Using disjoint sets, a damaged road $(u, v)$ is checked if it connects two unconnected cities. If not, then reject the change, otherwise, accept it.
+
+---
+2.
+```
+# A simple in-line function to insert a new edge without creating a cycle
+func insert_edge((u, v), edges):
+	r = Find(u)
+	s = Find(v)
+	if r != s then
+		Union(r, s)
+		edges.add((u, v))
+
+# Prepare the disjoint sets
+for each vertex in V:
+	MakeSet(vertex)
+zero_cost_edges = {}
+D = []
+
+# Filter out the damaged roads
+for i = 1...m:
+	if R[i].cost == 0:
+		insert_edge(R[i].edge, zero_cost_edges)
+	else:
+		D.append(R[i])
+
+# Apply Kruskal's algorithm on the damaged roads
+BuildMinHeap(D)
+repaired_roads = {}
+while D is not empty:
+	insert_edge(Extract_Min(D), repaired_roads)
+
+return repaired_roads
+```
+---
+4.
+It will take $O(\lvert V \rvert)=O(n)$ time to create $n$ singleton sets.
+
+Then, to filter out the damaged roads, a loop will always run $m$ times. Inside of this loop, everything is constant time except for the Union-Find algorithms. Assuming weighted-union path-compression tree structures, the two Find operations will take $O(\log^* n)$ time each. The runtime of this loop will therefore be $m\cdot O(\log^* n)=O(m\log^* n)$ in total.
+
+In the final step, BuildMinHeap($D$) can be done in $O(k)$ time, since $D$ will have at most $k$ elements. Similarly, the following while-loop will iterate $k$ times.
+
+Inside of the while-loop, each Extract_Min operation will take $O(\log k)$ time. The two Find operations will take $O(\log^* n)$ time, and everything inside the if-statement will take constant time. The total runtime for this loop is $k\left( O(\log k)+O(\log^* n) \right)\in O(k\log k)+O(k\log^* n)$.
+
+I conclude that the full runtime of this algorithm is:
+$$
+	O(n) + O(m\log^*n) + O(k) + O(k\log k) +O(k\log^*n)
+$$
+Notice $n\leq m$ and $k\leq m$, $O(n)$ and $O(k)$ are the smallest terms. And $O(k\log^*n)$ is absorbed by the larger $O(m\log^*n)$. The overall runtime simplifies into:
+$$
+	O(m\log^*n) + O(k\log k) = O(m\log^*n+k\log k)
+$$
+Which is a slightly tighter bound than the requested $O(m\log^*m+k\log k)$.
+
+---
+3.
+Define $G=(V, E)=(V, R)$ as a connected graph. My algorithm should output a spanning tree $T$ whose set of roads has minimum total cost. Since the undamaged roads have zero cost, this is functionally equivalent to finding an MST of $G$.
+
+This proof will be split into two parts. One detailing the first loop, which constructs a forest $F$ of zero-cost edges, and a second part going over the use of Kruskal's algorithm in constructing an MST of $G$ out of $F$.
+
+To show that the first loop constructs a forest $F$ of zero-cost edges, I maintain the following loop invariant after $i$ iterations:
+1. The edges in `zero_cost_edges` form a forest $F_{i}$ whose edges have zero cost
+2. The disjoint sets correspond exactly with the connected components of $F_{i}$
+3. $D$ contains the edges of $R[1\dots i]$ with positive cost
+
+Proof:
+
+When $i=0$, there are $n$ singleton sets. $F_{0}$ and $D$ are both empty, and so the invariant trivially holds. For each subsequent iteration, an edge $(u, v)$ is inspected such that:
+1. If $R[i].\text{cost}>0$ then it is appended to $D$. The first conditions 1-2 are unaffected, and condition 3 is satisfied.
+2. If $R[i].\text{cost}=0$ then, under the condition that $\text{Find}(u)\neq\text{Find}(v)$, $u$ and $v$ are joined into the same set. $F_{i}$ is acyclic, and so remains a valid forest with the disjoint sets corresponding with its connected components. Conditions 1-2 are maintained, and condition 3 is unaffected.
+
+At the termination of the first loop, $F=F_{m}$ is a forest of zero-cost edges, and $D$ is the list of all damaged roads in $R$.
+
+Since $F$ has zero-cost, it is necessarily part of the MST of $G$. That, or some variation of $F$ that connects the same cities. Briefly, this can be shown by considering any MST $T$ of $G$. Suppose there is some edge $e\in F$ but $e\not\in T$. Then, add $e$ to $T$, creating a cycle. Removing the heaviest edge from that cycle will result in another MST. Repeat this for all such edges $e$, and the resulting MST will contain $F$.
+
+Recall that the second loop is responsible for creating an MST out of $F$. Let $A$ be the set of edges added to `repaired_roads`. I maintain the following invariant,
+1. $A\cup F$ is a forest
+2. The disjoint sets correspond with the connected components of $A\cup F$
+3. $A\cup F$ is contained in some MST of $G$
+4. Every edge in $D$ that has been extracted and rejected closes a cycle whose edges are in $A\cup F$.
+
+Proof:
+
+Before the loop $A=\emptyset$. Conditions 1-3 carry over from the properties of $F$. Condition 4 is trivially true, because no edges have been extracted. Let $e=(u, v)$ be the next edge extracted from $D$. $e$ must be among the cheapest edges, because $D$ is a min-heap. If there is a tie, then the edges are picked in some arbitrary order. $e$ is inspected such that:
+1. $e$ has $\text{Find}(u)\neq\text{Find}(v)$ and is accepted by joining $u$ and $v$ into the same set. By the MST construction theorem, the two components joined by $e$ is valid because $e$ is of minimum weight. $A\cup F$ remains contained in some MST of $G$. Conditions 1-3 are maintained, and condition 4 is unaffected.
+2. $e$ has $\text{Find}(u)=\text{Find}(v)$ and is rejected. Conditions 1-3 are unaffected, since $A\cup F$ validated them before this step. Condition 4 is maintained, as this edge would have closed a cycle in $A\cup F$.
+
+At the conclusion of the second loop, every damaged road has been accepted or rejected. Since $G$ is connected, $A\cup F$ connects all cities, and so is an MST of $G$. I conclude the output nodes in $A$ contains the minimum total cost of damaged roads that should be repaired.
