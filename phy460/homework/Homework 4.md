@@ -1,7 +1,7 @@
 # Question 1
 ---
 1.
-For some vector field $\dot{\vec{x}}=\vec{v}(\vec{x})$ and volume $\Delta ^{n}$ we have:
+According to the Liouville theorem, for some vector field $\dot{\vec{x}}=\vec{v}(\vec{x})$ and volume $\Delta ^{n}$ we have:
 $$
 	\frac{d}{dt} \Delta ^{n}(t) = (\vec{\nabla}\cdot \vec{v}) \Delta ^{n}(t)
 $$
@@ -20,68 +20,22 @@ So the area remains constant.
 
 ---
 2.
-Polar to Cartesian coordinates:
-$$
-	\dot{r} = \frac{x \dot{x} + y\dot{y}}{r} \qquad \dot{\theta} = \frac{x\dot{y} - y\dot{x}}{r^{2}}
-$$
-$$
-	\dot{x} = -y(1+x^{2}+y^{2})
-$$
-$$
-	\dot{y} = x(1+x^{2}+y^{2})
-$$
-$$
-	\dot{r} = \frac{1}{r} \left[ x(-y(1+x^{2}+y^{2})) + y(x(1+x^{2}+y^{2})) \right]
-$$
-$$
-	\dot{r} = \frac{1}{r} \left[ -xy(1+r^{2})+xy(1+r^{2}) \right] =0
-$$
-$$
-	\dot{\theta} = \frac{x(x(1+x^{2}+y^{2}))-y(-y(1+x^{2}+y^{2}))}{r^{2}} = \frac{(x^{2}+y^{2})(1+x^{2}+y^{2})}{r^{2}} = 1+r^{2}
-$$
 Converting from Cartesian to Polar coordinates I obtain the new system of equations:
 $$
 	\dot{r}=0 \qquad \dot{\theta} = 1+r^{2}
 $$
-Putting $r$ on the $x$-axis and $\theta$ on the $y$-axis. $dr /dt=0$ so there is no change in $r$. To roughly predict the change in $\theta$ I will use:
+Putting $r$ on the $x$-axis and $\theta$ on the $y$-axis. $dr /dt=0$ so there is no change in $r$. Furthermore, to more concretely predict the evolution of $\theta$,
 $$
-	\frac{d\theta}{dt} = 1+r^{2} \implies \frac{\Delta\theta}{\Delta t} \approx 1+r^{2} \implies \Delta\theta \approx \Delta t(1+r^{2})
+	\frac{d\theta}{dt} = \frac{\Delta\theta}{\Delta t} = 1+r^{2} \implies \Delta\theta = \Delta t(1+r^{2})
 $$
-- I expect that the square will "shear"
-- One side will shift significantly quicker than the other, causing it to elongate
+When $r=1$, $\Delta\theta=2(\Delta t)$, and when $r=2$, $\Delta\theta=5(\Delta t)$.
 
-When $r=1$
-$$
-	\Delta\theta \approx \Delta t(1+1) = 2(\Delta t)
-$$
-When $r=2$
-$$
-	\Delta\theta \approx \Delta t(1+2^{2}) = 5(\Delta t)
-$$
 ---
 3.
-In polar coordinates, the change over time is:
-$$
-	(1, 0) \to (1, \pi /4) \to (1, \pi /2) \to (1, \pi)
-$$
-$$
-	(2, 0) \to (2, 5\pi /8) \to (2, 5\pi /4) \to (2, 5\pi /2)
-$$
-$$
-	(1, \pi /4) \to (1, \pi /2) \to (1, 3\pi /4) \to (1, 5\pi /4)
-$$
-$$
-	(2, \pi /4) \to (2, 7\pi /8) \to (2, 3\pi /2) \to (2, 11\pi /4)
-$$
-- In normal $(x, y)$ phase space, I believe this will initially look like an eighth of a disk around the middle. Then, this disk will progressively shear. The outer edge on the disk shifting quicker than the inner edge.
+The initial region is an annular sector within $1\leq r\leq 2$. The outer boundary rotates faster than the inner one, causing it to twist around the origin. This causes the shape to wrap more and more times around the origin, spreading into thinner and thinner filaments that fill the annulus. Meanwhile, the area remains constant.
+
 ---
 4.
-$$
-	\begin{align}
-	\dot{x} & = -y(1+x^{2}+y^{2}) + x(1-x^{2}-y^{2}) \\
-	\dot{y} & = x(1+x^{2}+y^{2}) + y(1-x^{2}-y^{2})
-	\end{align}
-$$
 The divergence is now:
 $$
 	-3x^{2}-2xy-y^{2}+1 -3y^{2}+2xy-x^{2}+1
@@ -89,59 +43,58 @@ $$
 $$
 	-4x^{2}-4y^{2}+2 = -4(x^{2}+y^{2})+2 = 2-4r^{2}
 $$
-The rate of change in the volume is now dependent on the radius, or distance from the origin. When $r<1 /\sqrt{ 2 }$ the volume will increase, and when $r>1 /\sqrt{ 2 }$ the volume will decrease.
-- The volume of the box in part 3 will contract. The initial conditions exclusively have $r>1 /\sqrt{ 2 }$.
-
-Nullclines:
-$$
-	y(1+x^{2}+y^{2}) = x(1-x^{2}-y^{2}) \implies \frac{x}{y} \frac{1-x^{2}-y^{2}}{1+x^{2}+y^{2}} =1
-$$
-$$
-	x(1+x^{2}+y^{2})=-y(1-x^{2}-y^{2}) \implies -\frac{y}{x} \frac{1-x^{2}-y^{2}}{1+x^{2}+y^{2}} =1
-$$
-Jacobian
-$$
-	\begin{bmatrix}
-	1-3x^{2}-2xy-y^{2} & -1-x^{2}-2xy-3y^{2} \\
-	1+3x^{2}-2xy+y^{2} & 1-x^{2}+2xy-3y^{2}
-	\end{bmatrix}
-$$
-At the origin where the two nullclines intersect this becomes:
-$$
-	\begin{bmatrix}
-	1 & -1 \\
-	1 & 1
-	\end{bmatrix}
-$$
-Which has eigenvalues $\lambda=1\pm i$. So the origin is most likely a repelling spiral.
-
-Polar to Cartesian coordinates:
-$$
-	\dot{r} = \frac{x \dot{x} + y\dot{y}}{r} \qquad \dot{\theta} = \frac{x\dot{y} - y\dot{x}}{r^{2}}
-$$
-$$
-	\dot{r} = \frac{x(-y(1+x^{2}+y^{2}) + x(1-x^{2}-y^{2}))+y(x(1+x^{2}+y^{2}) + y(1-x^{2}-y^{2}))}{r}
-$$
-$$
-	= \frac{-x^{4}-2x^{2}y^{2}-y^{4}+x^{2}+y^{2}}{r} = \frac{r^{2}-r^{4}}{r} = r-r^{3} = r(1-r^{2})
-$$
-$$
-	\dot{r} = r(1-r)(1+r)
-$$
-$$
-	\dot{\theta} = \frac{x(x(1+x^{2}+y^{2}) + y(1-x^{2}-y^{2}))-y(-y(1+x^{2}+y^{2}) + x(1-x^{2}-y^{2}))}{r^{2}}
-$$
-$$
-	= \frac{x^{4}+2x^{2}y^{2}+y^{4}+x^{2}+y^{2}}{r^{2}} = \frac{r^{4}+r^{2}}{r^{2}} = r^{2}+1
-$$
+When $r<1 /\sqrt{ 2 }$ the volume will increase, and when $r>1 /\sqrt{ 2 }$ the volume will decrease. The volume of the box in part 3 will contract because the initial conditions exclusively have $r>1 /\sqrt{ 2 }$. Converting this system to polar coordinates:
 $$
 	\begin{align}
-	\dot{r} & = r(1-r)(1+r) \\
+	\dot{r} & = r(1-r^{2}) \\
 	\dot{\theta} & = r^{2}+1
 	\end{align}
 $$
-This reveals that there is an attracting limit cycle at $r=1$.
-- Attracting set of zero volume
-- Volumes will contract on the limit cycle because $1>1 /\sqrt{ 2 }$
-- This is presumably because as a volume approaches this limit cycle, it will similarly contract into a line with zero volume
-- I do not think this is a strange attractor. Because it does not exhibit the same fractal geometry that strange attractors do
+$\dot{r}$ is positive for $0<r<1$ and negative for $r>1$. So there is an unstable spiral at $r=0$, and a stable limit cycle at $r=1$. By the Poincare-Bendixon theorem, this attractor cannot be strange, because strange attractors require at least three dimensions to exist.
+
+The shape from part 3 now collapses into a thin ring, instead of filling the annulus.
+# Question 2
+![[Pasted image 20261203203338.png]]
+(The version of the question from the textbook)
+
+Recall that the Lorenz equations are:
+$$
+	\begin{align}
+	\dot{x} & = \sigma(y-x) \\
+	\dot{y} & = rx-y-xz \\
+	\dot{z} & = xy-bz
+	\end{align}
+$$
+Where $\sigma, r, b>0$ are parameters. For the provided ellipse $E$ to function as a trapping region the flow along $L(x, y, z)=C$ should always point inwards. I therefore require:
+$$
+	\frac{d}{dt}L(x, y, z) = 2rx \dot{x} + 2\sigma y\dot{y} + 2\sigma(z-2r)\dot{z} <0
+$$
+Substituting in the Lorenz equations:
+$$
+	\begin{align}
+	2rx \left[ \sigma(y-x) \right]  + 2\sigma y\left[ rx-y-xz \right]  + 2\sigma(z-2r)\left[ xy-bz \right] & <0 \\
+	2\sigma(2brz-bz^{2}-rx^{2}-y^{2}) & <0 \\
+	-2\sigma(rx^{2}+y^{2}+bz^{2}-2brz)  & <0
+	\end{align}
+$$
+Complete the square:
+$$
+	bz^{2}-2brz = b(z-r)^{2}+br^{2}
+$$
+Substitute back in:
+$$
+	\begin{align}
+	-2\sigma(rx^{2}+y^{2}+b(z-r)^{2}-br^{2}) & <0 \\
+	rx^{2}+y^{2}+b(z-r)^{2}-br^{2} & >0 \\
+	rx^{2}+y^{2}+b(z-r)^{2} & > br^{2}
+	\end{align}
+$$
+Which can be transformed into the ellipsoid condition:
+$$
+	\frac{x^{2}}{rb} + \frac{y^{2}}{br^{2}} + \frac{(z-r)^{2}}{r^{2}} >1
+$$
+I conclude that for $E$ to be a valid trapping region, choose $C$ such that
+$$
+	rx^{2}+\sigma y^{2} + \sigma(z-2r)^{2} = C \implies \frac{x^{2}}{rb} + \frac{y^{2}}{br^{2}} + \frac{(z-r)^{2}}{r^{2}} >1
+$$
+Which is always possible, provided $C$ is large enough.
