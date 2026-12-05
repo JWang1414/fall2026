@@ -67,13 +67,21 @@ $$
 	\lim_{ n \to \infty } \frac{\ln N(\varepsilon)}{\ln(1 /\varepsilon)} = \lim_{ n \to \infty } \frac{\ln(2^{n})}{\ln(3^{n})} = \frac{\ln(2)}{\ln(3)}
 $$
 The Cantor set somehow has box dimension 0.666...
+# Pointwise and Correlation Dimensions
+This is the one we use for chaotic systems with strange attractors.
 
-How can we use this technique to approximate the dimensions for the Feigenbaum logistic map? We begin with some point $x_{0}$, wait for the transients to relax, and generate a list of points in some interval of length $M$.
+First, generate a set of many points $\vec{x}_{i}$ with $i=1\dots n$, making sure to let the the transients decay. Now, fix a point $\vec{x}$ on the attractor $A$. Let $N_{\vec{x}}(\varepsilon)$ denote the number of points $\vec{x}_{i}$ on $A$ inside a ball of radius $\varepsilon$ about $\vec{x}$.
 
-Roughly speaking, numerically, this uses boxes with $\varepsilon=M /n$ and $N(\varepsilon)$ is simply the number of boxes we have generated. Then, we plot $\ln N(\varepsilon)$ as a function of $\ln(1 /\varepsilon)$. The box dimension is the slope of this line.
+![[Pasted image 20261205122818.png]]
 
-For the continuous Lorenz and Rossler systems, we instead use the pointwise and correlation dimensions. We obtain it as follows:
-1. Take some trajectory that has settled on the strange attractor $A$
-2. Use trajectory $\vec{x}(t)$ to generate a set of points on $A$
+Roughly speaking, $N_{\vec{x}}(\varepsilon)$ measures how frequently a typical trajectory visits an $\varepsilon$-neighbourhood of $\vec{x}$. Now, vary $\varepsilon$, as $\varepsilon$ increases, the number of points in the ball typically grows as a power law:
+$$
+	N_{\vec{x}} \propto \varepsilon ^{d}
+$$
+Where $d$ is called the *pointwise dimension* at $\vec{x}$.
 
-- I don't really get what's going on here
+Note that the pointwise dimension will have a dependence on our chosen $\vec{x}$. So, to get a better estimate of the overall dimension, average $N_{\vec{x}}(\varepsilon)$ over many difference $x$. The resulting quantity $C(\varepsilon)$ is found empirically to scale as:
+$$
+	C(\varepsilon) \propto \varepsilon ^{d}
+$$
+Where $d$ is called the correlation dimension.
