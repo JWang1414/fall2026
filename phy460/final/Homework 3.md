@@ -75,3 +75,56 @@ Taking the absolute value, I conclude that:
 $$
 	\Gamma_{c}(\alpha) = \frac{2\alpha}{\sqrt{ 4\alpha^{2}+1 }}
 $$
+# Question 2
+---
+a.
+$r=r_{0}\implies \ddot{r}=0$. So this system of equations is now:
+$$
+	\frac{h^{2}}{mr_{0}^{3}}-k=0 \qquad \omega_{\theta}=\frac{h}{mr_{0}^{2}}
+$$
+$$
+	\frac{h^{2}}{mr_{0}^{3}}=k \implies r_{0}^{3}=\frac{h^{2}}{mk} \implies r_{0}=\left( \frac{h^{2}}{mk} \right)^{1/3}
+$$
+$$
+	\omega_{\theta} = \frac{h}{m} \frac{1}{r_{0}^{2}} = \frac{h}{m} r_{0}^{-2} = \frac{h}{m} \left( \frac{h^{2}}{mk} \right)^{-2/3} = \left( \frac{k^{2}}{mh} \right)^{1/3}
+$$
+I conclude that:
+$$
+	r_{0}=\left( \frac{h^{2}}{mk} \right)^{1/3} \qquad \omega_{\theta} = \left( \frac{k^{2}}{mh} \right)^{1/3}
+$$
+---
+b.
+$$
+	\begin{align}
+	\dot{r} & =v \\
+	\dot{v} & = \frac{h^{2}}{m^{2}r^{3}}-\frac{k}{m}
+	\end{align}
+$$
+$$
+	\begin{bmatrix}
+	0 & 1 \\
+	-\frac{3h^{2}}{m^{2}r^{4}} & 0
+	\end{bmatrix}
+$$
+The eigenvalues are:
+$$
+	\lambda=\pm \frac{i\sqrt{ 3 }h}{mr^{2}}
+$$
+The frequency of small radial oscillations is therefore:
+$$
+	\omega_{r} = \frac{\sqrt{ 3 }h}{mr_{0}^{2}}
+$$
+---
+c.
+$$
+	\frac{\omega_{r}}{\omega_{\theta}} = \frac{\sqrt{ 3 }h}{mr_{0}^{2}} \left( \frac{h}{mr_{0}^{2}} \right)^{-1} = \sqrt{ 3 }
+$$
+Irrational winding number. Therefore there is quasiperiodic motion
+
+---
+d.
+The argument that the textbook uses here is that the periodic motion occurs on a torus with $\omega_{\theta}$ on one axis, and $\omega_{r}$ on the other. Therefore the motion is never chaotic. However, this was marked incorrect. So I should check the answers.
+
+---
+e.
+The example provided by the textbook is a system of two masses connected by a string. One mass is hung under a frictionless table, and the other is set to rotate on that fictionless table.

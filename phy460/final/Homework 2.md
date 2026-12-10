@@ -129,3 +129,57 @@ $$
 5.
 Because the fixed points are originally degenerate nodes, it is possible that after a nonlinearity is added, they transform into a stable/unstable node or stable/unstable spiral.
 - I couldn't figure out an example in my original answer, check the answer key later
+# Question 6
+---
+a.
+The reproduction is modelled by $aR$, is it scales exclusively with the number of rabbits
+
+The death rate of the rabbits is $bRF$, so it scales exclusively with then number of rabbits and foxes. Rabbits never die by other means.
+
+The death rate of the foxes is $cF$, so they exclusively die from age.
+
+The birth rate of the foxes is $dRF$, so it is only based on the number of foxes, and how much food is available.
+
+---
+b.
+This requires defining the new variables:
+$$
+	F=\frac{a}{b}y \qquad R=\frac{c}{d} x \qquad \tau=at \qquad \mu=\frac{c}{a}
+$$
+- I will not repeat this question
+---
+c.
+The conserved quantity is found here by adding both of the dimensionless equations together:
+$$
+	x(1-y) + \mu y(x-1)
+$$
+And setting the result to 0. It's not particularly intuitive, or very enlightening.
+
+---
+d.
+Find the fixed points:
+$$
+	x(1-y) =0 \implies x=0, y=1 \qquad \mu y(x-1)=0 \implies x=1, y=0
+$$
+So the fixed points are (0, 0) and (1, 1).
+
+Jacobian:
+$$
+	\begin{bmatrix}
+	1-y & -x \\
+	\mu y & \mu(x-1)
+	\end{bmatrix}
+$$
+For the two initial conditions, this reduces to:
+$$
+	\begin{bmatrix}
+	1 & 0 \\
+	0 & -\mu
+	\end{bmatrix} \qquad \begin{bmatrix}
+	0 & -1 \\
+	-\mu & 0
+	\end{bmatrix}
+$$
+The eigenvalue of the first are $1, \mu$, corresponding with a saddle fixed point. At (1, 1), there is a centre.
+
+The eigenvectors for the saddle point are (1, 0) and (0, 1), so for any physical system that does not begin with 0 rabbits or 0 foxes, their behaviour will be governed by the centre at (1, 1). This centre necessarily implies that cycle exist in the population of both species.
