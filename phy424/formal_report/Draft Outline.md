@@ -37,6 +37,12 @@ $$
 $$
 Notice that $U\propto h_{0}$ and $w\propto h_{0}^{-1}$, confirming that larger solitons are typically thinner and faster.
 
+The evolution of a typical gravity-affected non-linear wave is governed by the Kortewag-de Vries (KdV) equation:
+$$
+	\eta_{\tau} + 6\eta \eta_{\xi} + \eta_{\xi \xi \xi } =0
+$$
+Where the subscripts denote partial derivatives. $\eta$, $\xi$ and $\tau$ are dimensionless forms for the spatial and temporal components of the problem. For example, given some wave travelling in the $x$-direction, $\eta$ would be analogous to the vertical displacement, $\xi$ to the $x$ displacement, and $\tau$ to the time. Among the numerous admitted solutions to the KdV equation, the one most relevant to this experiment is the $\sech^{2}$ form for the single soliton:
+
 - During my lab, I study the behaviour of single solitons in a tank, to observe how closely they agree with theory (and the theoretical models of solitons)
 - I make one attempt with soliton collisions, but this isn't a huge focus
 - Observing how soliton theory breaks down in shallow water. What happens when the amplitude is significant in comparison to the water depth?

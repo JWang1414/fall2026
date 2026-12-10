@@ -410,7 +410,7 @@ $A$ has purely real eigenvalues, one positive and one negative. $B$ has purely i
 Notably, the eigenvectors of $A$ are (1, 0) and (0, 1). Therefore, in the first quadrant (with physically plausible conditions) all initial conditions will fall cycles governed by the centre at (1, 1). Only if the initial conditions lie on the $x$ and $y$ axis will there be no cycle.
 
 These two conditions correspond with the case where there are no foxes or there are no rabbits. In the first, the rabbits multiply endlessly, in the second, all the foxes starve.
-# Question 1 (Not done)
+# Question 1 (Done)
 ---
 1.
 Determine the value of $A^{n}$:
