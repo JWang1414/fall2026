@@ -5,7 +5,9 @@
   "cssTheme": "",
   "enabledCssSnippets": [
     "overrides",
-    "no_animation"
+    "no_animation",
+    "two-column",
+    "columns"
   ],
   "baseFontSize": 15,
   "accentColor": "",

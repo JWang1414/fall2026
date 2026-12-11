@@ -1,0 +1,7 @@
+@media print {
+    .markdown-preview-view {
+        column-count: 3;
+        column-gap: 1em;
+		line-height: 1.2em;
+    }
+}

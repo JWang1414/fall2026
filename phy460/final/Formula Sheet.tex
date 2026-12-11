@@ -1,0 +1,793 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Formula Sheet},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Formula Sheet}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\subsection{1. Framework: flows, fixed points,
+linearization}\label{framework-flows-fixed-points-linearization}
+
+\subsubsection{1.1 Linear stability in 1D}\label{linear-stability-in-1d}
+
+Expand near {𝑥∗}: {˙𝑥 ≈𝑣′(𝑥∗)(𝑥 −𝑥∗)}, so\\
+{𝑥(𝑡)−𝑥∗=(𝑥0−𝑥∗)𝑒𝑣′(𝑥∗)𝑡.}
+
+\begin{itemize}
+\tightlist
+\item
+  {𝑣′(𝑥∗) \textless0}: attracting/stable. {𝑣′(𝑥∗) \textgreater0}:
+  repelling/unstable.
+\item
+  \textbf{Characteristic time scale:} {𝜏 =1\textbar 𝑣′(𝑥∗)\textbar{}}.
+\item
+  {𝑣′(𝑥∗) =0}: linear analysis inconclusive. If {𝑣 ∝(𝑥 −𝑥∗)2} locally,
+  the point is \textbf{semi-stable} (stable one side, unstable the
+  other).
+\end{itemize}
+
+\subsubsection{1.2 Existence, uniqueness, finite-time
+blow-up}\label{existence-uniqueness-finite-time-blow-up}
+
+Uniqueness on an interval holds if {𝑣} is smooth and
+\textbf{Lipschitz}:\\
+{\textbar 𝑣(𝑥)−𝑣(𝑦)\textbar≤𝑘\textbar 𝑥−𝑦\textbar.}Time to fall into a
+fixed point:\\
+{Δ𝑡=∫𝑥∗𝑥𝑑𝑥′𝑣(𝑥′).}If {𝑣 ≈𝛼\textbar 𝑥 −𝑥∗\textbar 𝛽}, then {Δ𝑡
+∝\textbar 𝑥 −𝑥∗\textbar1−𝛽}:
+
+\begin{itemize}
+\tightlist
+\item
+  {𝛽 \textless1}: reaches {𝑥∗} in \textbf{finite} time {⇒} non-unique
+  (can sit there forever, or arrive, or leave).
+\item
+  {𝛽 ≥1}: infinite time {⇒} unique.
+\end{itemize}
+
+\subsubsection{1.3 Potentials / gradient
+systems}\label{potentials-gradient-systems}
+
+If {˙𝑥 = −𝑉′(𝑥)}, fixed points are extrema of {𝑉}: minima stable, maxima
+unstable, inflection (with {𝑉′ =0}) semi-stable. This is a "particle
+rolling in a landscape" with infinite damping. \textbf{A 1D flow can
+never oscillate} (no periodic orbits): it is monotone between fixed
+points.
+
+In {ℝ𝑛}, if {⃗𝑣 =∇𝜙} (or {= −∇𝑉}), there are \textbf{no closed orbits}:
+{𝑉} strictly increases/decreases along trajectories.
+
+\subsubsection{\texorpdfstring{1.4 Linearization in {𝑛}
+dimensions}{1.4 Linearization in 𝑛 dimensions}}\label{linearization-in-ux1d45b-dimensions}
+
+At a fixed point,\\
+{˙⃗𝛿=𝐽(⃗𝑥∗)⃗𝛿,𝐽𝑖𝑗=𝜕𝑣𝑖𝜕𝑥𝑗∣ ∣ ∣ ∣⃗𝑥∗.}If all {Re 𝜆 ≠0} (\textbf{hyperbolic}),
+the linearization decides stability and the qualitative phase portrait
+(Hartman--Grobman).
+
+\textbf{Matrix exponential toolkit.}\\
+{𝑒𝐴𝑡=∞∑𝑛=0𝐴𝑛𝑡𝑛𝑛!,⃗𝑥(𝑡)=𝑒𝐴𝑡⃗𝑥(0).}If {𝐴} is diagonalizable with
+eigenvectors {⃗𝑣𝑘}:\\
+{⃗𝑥(𝑡)=∑𝑘𝑐𝑘𝑒𝜆𝑘𝑡⃗𝑣𝑘.}Complex pair {𝜆 =𝜆′ +𝑖𝜆′′}, {⃗𝑣 =⃗𝑣′ +𝑖⃗𝑣′′}:\\
+{⃗𝑥(𝑡)=𝑒𝜆′𝑡{[}𝛼(cos⁡𝜆′′𝑡⃗𝑣′−sin⁡𝜆′′𝑡⃗𝑣′′)+𝛽(sin⁡𝜆′′𝑡⃗𝑣′+cos⁡𝜆′′𝑡⃗𝑣′′){]}.}{𝜆′}
+sets growth/decay, {𝜆′′} sets rotation (spirals).
+
+Degenerate node ({𝐴 =(𝜆𝑐0𝜆)}, one eigenvector):
+
+𝑒𝐴𝑡=𝑒𝜆𝑡(1𝑐𝑡01),(𝑥𝑦)=𝑒𝜆𝑡(𝑥0+𝑐𝑦0𝑡𝑦0).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Classification of 2D fixed
+points}\label{classification-of-2d-fixed-points}
+
+\subsubsection{2.1 Trace--determinant
+classification}\label{tracedeterminant-classification}
+
+For {˙⃗𝑥 =𝐴⃗𝑥}, {𝜏 =tr⁡𝐴}, {Δ =det𝐴}:\\
+{𝜆2−𝜏𝜆+Δ=0,𝜆±=𝜏±√𝜏2−4Δ2,𝜏=𝜆1+𝜆2,~~Δ=𝜆1𝜆2.}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Condition & Eigenvalues & Phase portrait & Index \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{Δ \textless0} & real, opposite signs & \textbf{saddle} (always
+unstable) & {−1} \\
+{Δ \textgreater0,~𝜏2 \textgreater4Δ} & real, same sign & \textbf{node};
+stable if {𝜏 \textless0} & {+1} \\
+{Δ \textgreater0,~𝜏2 =4Δ} & equal real & \textbf{degenerate node} /
+\textbf{star} & {+1} \\
+{Δ \textgreater0,~𝜏2 \textless4Δ} & complex & \textbf{spiral (focus)};
+stable if {𝜏 \textless0} & {+1} \\
+{𝜏 =0,~Δ \textgreater0} & purely imaginary & \textbf{centre} (Liapunov
+stable, not attracting) & {+1} \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  Star: {𝐴 ∝𝐼} (or symmetric with equal eigenvalues) --- all directions
+  equivalent.
+\item
+  Degenerate node: not symmetric, single eigenvector; flow still "bends"
+  toward that line.
+\item
+  {Δ =0}: at least one zero eigenvalue --- non-hyperbolic, needs
+  nonlinear analysis.
+\end{itemize}
+
+\subsubsection{2.2 Stability vocabulary}\label{stability-vocabulary}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Attracting:} trajectories starting close enough end at {𝑥∗}
+  (the set of such points is the \textbf{basin of attraction}).
+\item
+  \textbf{Liapunov stable:} trajectories starting close stay close for
+  all time.
+\item
+  \textbf{Asymptotically stable} = attracting \textbf{and} Liapunov
+  stable.
+\item
+  Neither property implies the other (a stable limit cycle can be
+  attracting but not Liapunov stable if nearby trajectories first swing
+  far around it).
+\end{itemize}
+
+\subsubsection{2.3 When linearization is not
+enough}\label{when-linearization-is-not-enough}
+
+\begin{itemize}
+\tightlist
+\item
+  Centre ({𝜏 =0}): can become a stable or unstable spiral under
+  nonlinear terms.
+\item
+  Degenerate node / star: can become node or spiral; a saddle ({Δ
+  \textless0}) cannot appear because index would change.
+\item
+  Test with polar coordinates:\\
+  {˙𝑟=𝑥˙𝑥+𝑦˙𝑦𝑟,˙𝜃=𝑥˙𝑦−𝑦˙𝑥𝑟2.}
+\item
+  Test with a first integral / energy: if {𝐸(𝑥,𝑦)} with {˙𝐸 =0} and {𝐸}
+  has a strict minimum at {𝑥∗}, then {𝑥∗} is a nonlinear centre.
+\end{itemize}
+
+\textbf{Reduction of order.} Any {𝑛}th-order ODE becomes a first-order
+system: e.g. {¨𝑥 =𝑓(𝑥,˙𝑥) ⇒˙𝑥 =𝑦,~˙𝑦 =𝑓(𝑥,𝑦)} (pendulum, Duffing, van
+der Pol).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. Bifurcations (1D and 2D)}\label{bifurcations-1d-and-2d}
+
+A bifurcation is a qualitative change in the phase portrait as a
+parameter {𝑟} varies: fixed points are created, destroyed, or exchange
+stability. Generic types in 1D are \textbf{saddle-node},
+\textbf{transcritical}, \textbf{pitchfork}; in 2D the same three occur
+(via nullclines) together with the \textbf{Hopf} bifurcation
+(§3.6--3.8).
+
+\subsubsection{3.1 The three elementary
+bifurcations}\label{the-three-elementary-bifurcations}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Name & Normal form & Fixed points & Bifurcation value \& behaviour \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Saddle-node (fold) & {˙𝑥 =𝑟 +𝑥2} & {𝑥∗ = ±√−𝑟} for {𝑟 \textless0} & {𝑟𝑐
+=0}: pair born/annihilated; one stable, one unstable \\
+Transcritical & {˙𝑥 =𝑟𝑥 −𝑥2 =𝑥(𝑟 −𝑥)} & {𝑥∗ =0,~𝑟} & {𝑟𝑐 =0}: the two
+FPs collide and \textbf{exchange stability} \\
+Supercritical pitchfork & {˙𝑥 =𝑟𝑥 −𝑥3} & {𝑥∗ =0}; {±√𝑟} if {𝑟
+\textgreater0} & {𝑟𝑐 =0}: one stable FP {→} two stable {+} one
+unstable \\
+Subcritical pitchfork & {˙𝑥 =𝑟𝑥 +𝑥3 −𝑥5} & {𝑥∗ =0}; {𝑥2 =1±√1+4𝑟2} &
+outer branches for {𝑟 \textgreater{} −14}; jumps \& hysteresis \\
+\end{longtable}
+}
+
+Notes:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Saddle-node:} {𝑓 =𝑓𝑥 =0}, {𝑓𝑥𝑥 ≠0}. Near threshold the FP
+  moves like {√𝑟𝑐−𝑟} (slow, characteristic of a "bottleneck").
+\item
+  \textbf{Transcritical:} {𝑓 =𝑓𝑥 =0}, {𝑓𝑥𝑟 ≠0}. Often from {˙𝑥 =𝑥𝑔(𝑥)},
+  {𝑔(0) =𝑟 −𝑟𝑐}. Always has the "trivial" FP {𝑥 =0}.
+\item
+  \textbf{Pitchfork:} requires symmetry {𝑓( −𝑥) = −𝑓(𝑥)} ({𝑍2}).
+  Supercritical = cubic term stabilizing, smooth onset. Subcritical =
+  cubic destabilizing, quintic needed to restabilize, gives
+  \textbf{bistability and hysteresis}.
+\item
+  \textbf{Index bookkeeping} (see §4): saddle-node creates {+1} and {−1}
+  (sum {0}); pitchfork splits one {+1} into {+1, +1, −1} (sum {+1});
+  index is conserved.
+\end{itemize}
+
+\subsubsection{\texorpdfstring{3.2 How to diagnose a bifurcation from
+{𝑓(𝑥;𝑟)}}{3.2 How to diagnose a bifurcation from 𝑓(𝑥;𝑟)}}\label{how-to-diagnose-a-bifurcation-from-ux1d453ux1d465ux1d45f}
+
+\begin{enumerate}
+\tightlist
+\item
+  Set {𝑓 =0} (fixed points) and {𝑓𝑥 =0} (marginal stability) and solve
+  simultaneously for {(𝑥𝑐,𝑟𝑐)}.
+\item
+  Check non-degeneracy: {𝑓𝑥𝑥 ≠0} (saddle-node), {𝑓𝑥𝑟 ≠0}
+  (transcritical), {𝑓𝑥𝑥𝑥 ≠0} (pitchfork).
+\item
+  Expand {𝑓} in a Taylor series about {(𝑥𝑐,𝑟𝑐)} and match a normal
+  form.\\
+  Useful pattern: {˙𝑥 =𝑟 −cosh⁡𝑥} has a saddle-node at {𝑟 =1}; {˙𝑥 =𝑟2
+  −𝑥2} is transcritical at {𝑟 =0}; {˙𝑥 =𝑥(𝑟 −𝑒𝑥)}, {˙𝑥 =𝑟𝑥 −ln⁡(1 +𝑥)}
+  are transcritical at {𝑟 =1}; {˙𝑥 =𝑥 +tanh⁡(𝑟𝑥)} is a subcritical
+  pitchfork at {𝑟 = −1}; {˙𝑥 =𝑟𝑥 +𝑥3/(1 +𝑥2)} is a subcritical pitchfork
+  at {𝑟 =0} (outer branches escape to {±∞} as {𝑟 → −1}).
+\end{enumerate}
+
+\subsubsection{3.3 Flows on the circle}\label{flows-on-the-circle}
+
+{˙𝜃 =𝑓(𝜃)}, {𝜃 ∈{[}0,2𝜋)} (periodic). Fixed points {𝑓(𝜃∗) =0}; stable if
+{𝑓′(𝜃∗) \textless0}, unstable if {𝑓′ \textgreater0}.
+
+\begin{itemize}
+\tightlist
+\item
+  No fixed points {⇒} a \textbf{periodic orbit} winding around, period
+  {𝑇 =∫2𝜋0𝑑𝜃𝑓(𝜃)}.
+\item
+  Fixed points must be born/destroyed in pairs (saddle-node on the
+  circle), e.g. {˙𝜃 =Γ −sin⁡𝜃}: for {\textbar Γ\textbar{} \textless1}
+  stable+unstable pair, at {\textbar Γ\textbar{} =1} they merge and
+  disappear, leaving a running solution.
+\item
+  Examples: {˙𝜃 =sin3⁡𝜃} (unstable at {0}, stable at {𝜋}); {˙𝜃 =sin⁡𝜃
+  +cos⁡𝜃} (stable {3𝜋/4}, unstable {7𝜋/4}); {˙𝜃 =sin⁡(𝑘𝜃)} (period
+  {2𝜋/𝑘}).
+\item
+  \textbf{Pendulum + spring:} {˙𝜃 =𝛾 −sin⁡𝜃 −𝜅𝜃} is not periodic on the
+  circle (the spring term is not), but for {𝜅 \textgreater0} the spring
+  balances the drive; as {𝛾} varies, stable/unstable pairs are born in
+  saddle-nodes and the pendulum settles to a fixed point.
+\end{itemize}
+
+\subsubsection{3.4 Ising model / mean-field phase
+transition}\label{ising-model-mean-field-phase-transition}
+
+{𝐻=−𝐽∑⟨𝑖𝑗⟩𝑠𝑖𝑠𝑗−ℎ∑𝑖𝑠𝑖,𝑠𝑖=±1,𝑀=⟨1𝑁∑𝑖𝑠𝑖⟩.}Order parameter {𝑥 =𝑀} breaks
+{𝑍2}. Free energy\\
+{𝑉(𝑥)=−𝑟2𝑥2+𝑥44,˙𝑥=−𝑉′(𝑥)=𝑟𝑥−𝑥3(supercritical pitchfork).}With {𝑟 ∝𝑇𝑐
+−𝑇}: one minimum above {𝑇𝑐}, two below --- spontaneous symmetry
+breaking. External {ℎ} adds {−ℎ𝑥} and biases one state.
+
+Mean field on a hypercubic lattice (coordination number {𝑧 =2𝑑} in {𝑑}
+dimensions):\\
+{⟨𝑠⟩=tanh(2𝐽𝑑𝑘𝐵𝑇⟨𝑠⟩),2𝐽𝑑𝑘𝐵𝑇𝑐=1~⇒~𝑘𝐵𝑇𝑐=2𝐽𝑑.}Mean-field {𝑘𝐵𝑇𝑐 =4𝐽} (2D),
+{6𝐽} (3D); exact {2.269𝐽} (2D, Onsager), {≈4.51𝐽} (3D). For {𝑇
+\textless 𝑇𝑐} the {tanh} line has 3 intersections {⇒} nonzero
+magnetization.
+
+\subsubsection{3.5 Bifurcations in 2D
+(nullclines)}\label{bifurcations-in-2d-nullclines}
+
+Draw the \textbf{nullclines} ({˙𝑥 =0}, {˙𝑦 =0}); fixed points are their
+intersections. As a parameter moves a nullcline, intersections
+appear/annihilate --- the same saddle-node/transcritical/pitchfork story
+as 1D, but now embedded in the plane.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Duffing-type oscillator} {¨𝑥 +𝑏˙𝑥 −𝑘𝑥 +𝑥3 =0}: with {𝑦 =˙𝑥},
+  {˙𝑦 =𝑘𝑥 −𝑥3 −𝑏𝑦}; nullcline {𝑦 =𝑥(𝑘 −𝑥2)/𝑏} ⇒ pitchfork at {𝑘 =0} ({𝑥∗
+  =0, ±√𝑘}). Jacobian has {𝜏 = −𝑏}, {Δ =3𝑥2 −𝑘}: saddle at {0} for {𝑘
+  \textgreater0}, nodes/spirals at {±√𝑘}.
+\item
+  \textbf{Radial bifurcation:} {˙𝑟 =𝑟(𝜇 −sin⁡𝑟)}, {˙𝜃 =1} has {𝑟 =0}
+  always, plus infinitely many FPs {𝑟 =arcsin⁡𝜇 +2𝜋𝑛} for
+  {\textbar 𝜇\textbar{} \textless1}; saddle-node cascades at {𝜇 = ±1}.
+\end{itemize}
+
+\subsubsection{3.6 Hopf bifurcation}\label{hopf-bifurcation}
+
+Normal form (polar):\\
+{˙𝑟=𝜇𝑟−𝑟3,˙𝜃=𝜔+𝑏𝑟2.}Cartesian linearization at the origin:
+
+(˙𝑥˙𝑦)=(𝜇−𝜔𝜔𝜇)(𝑥𝑦),𝜆±=𝜇±𝑖𝜔.
+
+\begin{itemize}
+\tightlist
+\item
+  {𝜇 \textless0}: stable spiral, no limit cycle. {𝜇 \textgreater0}:
+  unstable spiral enclosed by a stable limit cycle of radius {𝑟 =√𝜇}.
+\item
+  At {𝜇 =0}: eigenvalues cross the imaginary axis, {Re 𝜆} changes sign.
+  Limit cycle amplitude grows like {√𝜇−𝜇𝑐}.
+\item
+  Frequency at birth: {𝜔 ≈Im 𝜆∣ ∣ ∣ ∣𝜇𝑐}, period {𝑇 ≈2𝜋/Im 𝜆}.
+\item
+  \textbf{Subcritical} Hopf ({˙𝑟 =𝜇𝑟 +𝑟3 −𝑟5}): unstable limit cycle,
+  bistability, hysteresis, dangerous jumps.
+\item
+  Generic conditions: {𝜆 = ±𝑖𝜔 ≠0} and {𝑑𝑑𝜇Re 𝜆 ≠0} (transversality).
+\end{itemize}
+
+\subsubsection{3.7 Other 2D bifurcations}\label{other-2d-bifurcations}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Saddle-node} (nullclines become tangent),
+  \textbf{transcritical}, \textbf{pitchfork} --- direct 1D analogues;
+  the pitchfork needs a symmetry.
+\item
+  \textbf{Homoclinic bifurcation:} a limit cycle collides with a saddle
+  and disappears; period diverges like {ln⁡(1/\textbar 𝜇 −𝜇𝑐\textbar)}.
+\item
+  \emph{Worked example:} {¨𝑥 +𝛼˙𝑥 +sin⁡𝑥 =Γ} (over-damped pendulum /
+  Josephson junction). Fixed points {sin⁡𝑥 =Γ}. For {\textbar Γ\textbar{}
+  \textless1}: stable node/spiral + saddle. At {\textbar Γ\textbar{}
+  =1}: saddle-node. For {\textbar Γ\textbar{} \textgreater1}: no fixed
+  points {⇒} a limit cycle via Poincaré--Bendixson. Homoclinic threshold
+  from the energy balance: {Γ𝑐(𝛼) =2𝛼√4𝛼2+1} for the variant with
+  {𝛼\textbar 𝑦\textbar 𝑦} damping.
+\item
+  \textbf{Lorenz Hopf:} {𝐶±} lose stability at {𝑟𝐻 =𝜎(𝜎+𝑏+3)𝜎−𝑏−1} (see
+  §6).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Index theory}\label{index-theory}
+
+For a closed curve {𝐶} with \textbf{no fixed point on it}, let {ˆ𝑛
+=⃗𝑣/\textbar⃗𝑣\textbar{}} be the direction of the field. The
+\textbf{index} is the number of counter-clockwise turns of {ˆ𝑛} as {𝐶}
+is traversed counter-clockwise:
+
+𝐼(𝐶)=12𝜋∮𝐶𝑑𝜃=12𝜋∮𝐶𝑣𝑥𝑑𝑣𝑦−𝑣𝑦𝑑𝑣𝑥𝑣2𝑥+𝑣2𝑦.
+
+\textbf{Index of common fixed points}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Fixed point & Index \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+stable / unstable node, star, degenerate node & {+1} \\
+spiral (stable or unstable) & {+1} \\
+centre & {+1} \\
+saddle & {−1} \\
+closed orbit (limit cycle) & {+1} \\
+curve enclosing no fixed point & {0} \\
+\end{longtable}
+}
+
+For a non-degenerate (hyperbolic) fixed point, {𝐼 =sgn⁡(det𝐽)}. Since
+{det𝐽 \textless0} at a saddle, this gives {−1}.\\
+\textbf{Properties}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Topological invariance:} {𝐼} is unchanged by continuous
+  deformation of {𝐶}, as long as no fixed point crosses {𝐶}.
+\item
+  \textbf{Additivity:} if {𝐶} encloses fixed points with indices {𝐼𝑘},
+  then {𝐼(𝐶) =∑𝑘𝐼𝑘}.
+\item
+  On a closed surface, {∑} (indices of all zeros) {=𝜒} (Euler
+  characteristic): {2} for a sphere, {0} for a torus. Hence on a torus a
+  single fixed point is impossible, and index theory cannot be used
+  naively on a cylinder/torus (e.g. the driven pendulum).
+\item
+  Index is conserved under bifurcation: fixed points are
+  born/annihilated only in index-neutral combinations. A limit cycle
+  must enclose fixed points whose indices sum to {+1}.\\
+  \textbf{Uses.} (i) Rule out limit cycles: a closed orbit must enclose
+  net index {+1}. (ii) Rule out certain bifurcations. (iii) Identify
+  topological defects: a map {𝑆1 →𝑆1}, {𝜙(𝜃) =𝑒𝑖𝑛𝜃}, has winding number
+  {𝑛}; kinks/domain walls in the Ising model, vortices, monopoles are
+  classified this way. A kink ({𝑆0∞ →𝑆0vac}) is \textbf{topologically
+  protected}; a magnon (single flipped spin) is \textbf{topologically
+  trivial} and can decay.\\
+  \textbf{Continuum version.} For {𝐸 =∫{[}12(𝜕𝑥𝜙)2 +𝜆4(𝜙2 −1)2{]}𝑑𝑥},
+  finite energy forces {𝜙 → ±1} and {𝜕𝑥𝜙 →0} at infinity. In 2D the
+  vacuum manifold is {\textbar 𝜙\textbar{} =1} (a circle), and
+  configurations with {𝜙 →𝑒𝑖𝑛𝜃} as {\textbar 𝑥\textbar{} →∞} carry
+  winding number {𝑛}; {𝑛 ≠0} is topologically protected (vortex/domain
+  wall).
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. Limit cycles}\label{limit-cycles}
+
+A \textbf{limit cycle} is an isolated closed orbit: nearby trajectories
+spiral onto it (stable) or away from it (unstable). Example:\\
+{˙𝑟=𝑟(1−𝑟),˙𝜃=1,}a stable circle at {𝑟 =1} (in Cartesian: {˙𝑥 =𝑥(1 −𝑟)
+−𝑦}, etc.).
+
+\subsubsection{5.1 Ruling limit cycles
+out}\label{ruling-limit-cycles-out}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Tool & Statement \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Gradient/potential & If {⃗𝑣 =∇𝜙} (or {−∇𝑉}), no closed orbits (energy
+monotone) \\
+Lyapunov function & If {𝑉 \textgreater0} (except at {𝑥∗}) and {˙𝑉
+\textless0} along the flow, no closed orbit \\
+Dulac / Bendixson & In a simply connected {𝐷}, if {∇ ⋅(𝑔⃗𝑣)} has one sign
+(and is not identically zero) for some smooth {𝑔}, no closed orbit in
+{𝐷}. {𝑔 =1} gives Bendixson: {∇ ⋅⃗𝑣} sign-definite \\
+Index & A closed orbit must enclose index sum {+1} \\
+\end{longtable}
+}
+
+\emph{Example (tutorial):} {˙𝑥 =𝑥 +𝑒−𝑦}, {˙𝑦 = −𝑦} has {∇ ⋅⃗𝑣 =1 −1 =0},
+so Bendixson is inconclusive. But its only fixed point is {( −1,0)}, a
+saddle (index {−1}), while a closed orbit must enclose index {+1} --- so
+no limit cycle.
+
+\subsubsection{5.2 Proving a limit cycle
+exists}\label{proving-a-limit-cycle-exists}
+
+\textbf{Trapping region / Poincaré--Bendixson.} Let {𝑅} be a closed
+bounded subset of the plane, {⃗𝑓} continuously differentiable on an open
+set containing {𝑅}, {𝑅} contain \textbf{no fixed points}, and some
+trajectory starting in {𝑅} stay in {𝑅} forever. Then that trajectory
+approaches a closed orbit (or is one): {𝑅} contains a limit cycle.
+Corollary: \textbf{no chaos in a 2D phase plane}.\\
+\textbf{Poincaré map.} For a flow crossing a section {Σ} transversally,
+{𝑃 :Σ →Σ} maps a point to its next return. Fixed points of {𝑃} are
+closed orbits; stability of the orbit = stability of the map fixed point
+({\textbar 𝑃′(𝑦∗)\textbar{} \textless1} stable).
+
+\begin{itemize}
+\tightlist
+\item
+  Existence: if {𝑃(𝑦1) \textgreater 𝑦1} and {𝑃(𝑦2) \textless 𝑦2} and {𝑃}
+  is continuous and monotonically increasing, the graph crosses the
+  diagonal, so {𝑃(𝑦∗) =𝑦∗}.
+\item
+  Uniqueness: assume two cycles, use monotonicity/no-crossing to get a
+  contradiction.\\
+  \textbf{Energy balance trick.} For {¨𝑥 +𝛼˙𝑥 +sin⁡𝑥 =Γ} (pendulum with
+  constant torque), define {𝐸 =12𝑦2 −cos⁡𝑥}. Over one period,
+
+  Δ𝐸=∫𝜋−𝜋𝑑𝐸𝑑𝑥𝑑𝑥=∫𝜋−𝜋(Γ−𝛼𝑦)𝑑𝑥=0⇒∫𝜋−𝜋𝑦𝑑𝑥=2𝜋Γ𝛼.
+
+  This identity, together with Poincaré--Bendixson, is what proves
+  existence and uniqueness of the limit cycle for {\textbar Γ\textbar{}
+  \textgreater1}.
+\end{itemize}
+
+\subsubsection{5.5 Quasiperiodicity \&
+tori}\label{quasiperiodicity-tori}
+
+Two incommensurate frequencies on a torus: {𝜃1 =𝜔1𝑡}, {𝜃2 =𝜔2𝑡}. The
+\textbf{winding number} {𝑊 =𝜔2/𝜔1}:
+
+\begin{itemize}
+\tightlist
+\item
+  rational {⇒} closed orbit on the torus (periodic);
+\item
+  irrational {⇒} dense (quasiperiodic) orbit, never closes.\\
+  \emph{Example (homework):} central force with linear potential {𝑉 =𝑘𝑟}
+  gives {𝑟0 =(ℎ2/𝑚𝑘)1/3}, {𝜔𝜃 =(𝑘2/𝑚ℎ)1/3}, radial oscillation {𝜔𝑟 =√3
+  ℎ/(𝑚𝑟20) =√3 𝜔𝜃}. Since {√3} is irrational, the motion is
+  quasiperiodic (no chaos: it lives on a 2-torus). Contrast the Kepler
+  potential {𝑉 = −𝑘/𝑟}, where {𝜔𝑟 =𝜔𝜃} (closed ellipses).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Chaos, volume contraction, and the Lorenz
+system}\label{chaos-volume-contraction-and-the-lorenz-system}
+
+\subsubsection{6.1 Liouville / divergence}\label{liouville-divergence}
+
+For a small phase-space volume {Δ𝑛},\\
+{𝑑𝑑𝑡Δ𝑛=(∇⋅⃗𝑣)Δ𝑛.}
+
+\begin{itemize}
+\tightlist
+\item
+  {∇ ⋅⃗𝑣 =0}: volume preserved (Hamiltonian flow, Liouville theorem).
+\item
+  {∇ ⋅⃗𝑣 \textgreater0}: expansion. {∇ ⋅⃗𝑣 \textless0}: contraction.
+\item
+  In 2D, area: {˙𝐴 =(∇ ⋅⃗𝑣)𝐴}.
+\item
+  \textbf{Poincaré recurrence:} volume-preserving bounded maps return
+  arbitrarily close to their initial state (perfume in a sealed room).
+\end{itemize}
+
+\subsubsection{6.2 Lorenz equations}\label{lorenz-equations}
+
+{˙𝑥=𝜎(𝑦−𝑥),˙𝑦=𝑟𝑥−𝑦−𝑥𝑧,˙𝑧=𝑥𝑦−𝑏𝑧,}with {𝜎,𝑟,𝑏 \textgreater0} (Prandtl
+number, Rayleigh number, geometric factor). {𝑍2} symmetry {(𝑥,𝑦,𝑧) →(
+−𝑥, −𝑦,𝑧)}.\\
+\textbf{Divergence:} {∇ ⋅⃗𝑣 = −(𝜎 +1 +𝑏) \textless0} always {⇒} 3D
+volumes contract; quasiperiodic tori and repellers are impossible.\\
+\textbf{Fixed points and stability}
+
+\begin{itemize}
+\tightlist
+\item
+  Origin: linearization decouples {𝑧} ({˙𝑧 = −𝑏𝑧}, always attracting).
+  Remaining block {(−𝜎𝜎𝑟−1)}:\\
+  {𝜆=12{[}−(𝜎+1)±√(𝜎−1)2+4𝜎𝑟{]}.}Stable for {𝑟 \textless1}; at {𝑟 =1} a
+  \textbf{pitchfork} creates {𝐶±} and the origin becomes a saddle (1
+  unstable direction).
+\item
+  {𝐶±}: {𝑥 =𝑦 = ±√𝑏(𝑟−1)}, {𝑧 =𝑟 −1}. Stable for {1 \textless 𝑟
+  \textless 𝑟𝐻}; at {𝑟𝐻} a \textbf{subcritical Hopf} makes them unstable
+  and they are enclosed by a strange attractor.\\
+  \textbf{Trapping ellipsoid (homework).} With {𝐿 =𝑟𝑥2 +𝜎𝑦2 +𝜎(𝑧
+  −2𝑟)2},\\
+  {˙𝐿=−2𝜎(𝑟𝑥2+𝑦2+𝑏(𝑧−𝑟)2−𝑏𝑟2),}so {˙𝐿 \textless0} outside\\
+  {𝑥2𝑟𝑏+𝑦2𝑏𝑟2+(𝑧−𝑟)2𝑟2=1.}Any level set {𝐿 =𝐶} with {𝐶} large enough is
+  a trapping region, which confines trajectories and proves the
+  attractor is bounded.
+\end{itemize}
+
+\subsubsection{6.3 Lyapunov exponents}\label{lyapunov-exponents}
+
+{\textbar 𝛿(𝑡)\textbar≈\textbar 𝛿0\textbar 𝑒𝜆𝑡.}In {𝑛} dimensions there
+are {𝑛} exponents {𝜆1 ≥⋯ ≥𝜆𝑛} (growth rates of the principal axes of a
+distorted sphere). The largest governs predictability; {∑𝑘𝜆𝑘 =⟨∇ ⋅⃗𝑣⟩}
+(for Lorenz {= −(𝜎 +1 +𝑏)}).
+
+\textbf{Prediction horizon:} with tolerance {𝑎} and initial error
+{𝛿0},\\
+{𝑡horizon∼1𝜆ln⁡𝑎\textbar 𝛿0\textbar.}For Lorenz, {𝜆 ≈0.9}.
+
+\subsubsection{6.4 Definitions}\label{definitions}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Chaos:} aperiodic long-term behaviour in a deterministic
+  system with sensitive dependence on initial conditions (no fixed
+  point/periodic/quasiperiodic attractor; no noise; nearby orbits
+  diverge exponentially).
+\item
+  \textbf{Attractor:} invariant set {𝐴} with an open basin, minimal (no
+  proper subset has both properties).
+\item
+  \textbf{Strange attractor:} attractor with sensitive dependence
+  (fractal geometry). Needs {𝑛 ≥3} for flows; impossible in 2D by
+  Poincaré--Bendixson.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. Maps and the logistic
+map}\label{maps-and-the-logistic-map}
+
+\subsubsection{7.1 1D maps}\label{d-maps}
+
+{𝑥𝑛+1=𝑓(𝑥𝑛).}Fixed point {𝑥∗ =𝑓(𝑥∗)}; let {𝜆 =𝑓′(𝑥∗)}. Then {𝜂𝑛+1 ≈𝜆𝜂𝑛},
+so
+
+𝜂𝑛=𝜆𝑛𝜂0,⎧⎨⎩\textbar 𝜆\textbar\textless1stable\textbar 𝜆\textbar\textgreater1unstable\textbar 𝜆\textbar=1marginal
+(needs higher order)
+
+{𝜆 =0} is \textbf{superstable} ({𝜂𝑛 ∼𝜂2𝑛0}). A \textbf{flip bifurcation}
+occurs at {𝜆 = −1} (period doubling); a saddle-node/tangent bifurcation
+at {𝜆 = +1}.\\
+\textbf{Cobweb:} vertical to {𝑓}, horizontal to the diagonal, repeat.
+Monotone approach for {0 \textless 𝜆 \textless1}; damped
+oscillation/spiral for {−1 \textless 𝜆 \textless0}; divergence outside.
+
+\subsubsection{7.2 Logistic map}\label{logistic-map}
+
+{𝑥𝑛+1=𝑟𝑥𝑛(1−𝑥𝑛),0≤𝑟≤4,~0≤𝑥≤1.}Fixed points {𝑥∗ =0} and {𝑥∗ =1 −1𝑟}
+(exists for {𝑟 ≥1}). With {𝑓′(𝑥) =𝑟(1 −2𝑥)}:
+
+\begin{itemize}
+\tightlist
+\item
+  {𝑥∗ =0}: {𝜆 =𝑟}; stable for {𝑟 \textless1}.
+\item
+  {𝑥∗ =1 −1𝑟}: {𝜆 =2 −𝑟}; stable for {1 \textless 𝑟 \textless3}.
+\item
+  {𝑟 =1}: \textbf{transcritical} (origin exchanges stability with {1
+  −1/𝑟}).
+\item
+  {𝑟 =3}: \textbf{flip} ({𝜆 = −1}), period-2 cycle born.
+\end{itemize}
+
+\textbf{2-cycle} ({𝑟 \textgreater3}): {𝑝,𝑞 =𝑟+1±√(𝑟−3)(𝑟+1)2𝑟}, fixed
+points of {𝑓2}. Multiplier\\
+{𝜆=𝑓′(𝑝)𝑓′(𝑞)=4+2𝑟−𝑟2,}so the 2-cycle is stable for {3 \textless 𝑟
+\textless1 +√6 ≈3.449}. It then period-doubles to 4, 8, \ldots{}\\
+\textbf{Cascade:} {𝑟𝑛} = birth of the {2𝑛}-cycle; {𝑟∞
+=3.5699456\ldots{}}; accumulation is geometric with the
+\textbf{Feigenbaum ratio}\\
+{𝛿=lim𝑛→∞𝑟𝑛−𝑟𝑛−1𝑟𝑛+1−𝑟𝑛=4.6692\ldots{}}and {𝑥}-scaling {𝛼 =
+−2.5029\ldots{}} ({𝑑𝑛/𝑑𝑛+1 →𝛼}). Beyond {𝑟∞}: chaos with periodic
+windows (e.g. period-3 near {𝑟 ≈3.83}).
+
+\subsubsection{7.3 Universality \&
+renormalization}\label{universality-renormalization}
+
+\textbf{Unimodal map:} smooth, concave down, single maximum. All
+unimodal maps have the same {𝛿,𝛼} (e.g. logistic and sine map {𝑥𝑛+1
+=𝑟sin⁡𝜋𝑥𝑛}).\\
+Renormalization for the logistic map: with {𝑥𝑛 =12 +𝑧𝑛𝑟},\\
+{𝑧𝑛+1=𝜆−𝑧2𝑛,𝜆=𝑟24−𝑟2.}The fixed point is unstable at {𝜆 =3/4} ({𝑟 =3}).
+The second iterate, after rescaling {𝑧𝑛 → −𝑧𝑛/(2𝜆)} and dropping {𝑧4𝑛},
+is again of the same form,\\
+{𝑧𝑛+2=𝜙(𝜆)−𝑧2𝑛,𝜙(𝜆)=−2𝜆(𝜆−𝜆2),}so {𝑧𝑛+2𝑘 =𝜙𝑘(𝜆) −𝑧2𝑛}. Period doubling
+occurs when {𝜙𝑘(𝜆) =3/4}; iterating the (reverse) cobweb of {𝜙} gives
+the accumulation point and {𝛿}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. Fractals and dimension}\label{fractals-and-dimension}
+
+\textbf{Box dimension.} Cover a set {𝑆 ⊂ℝ𝐷} by {𝑁(𝜀)} boxes of side
+{𝜀}:\\
+{dim𝐵⁡𝑆=lim𝜀→0ln⁡𝑁(𝜀)ln⁡(1/𝜀).}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Set & {𝑁(𝜀)} & Dimension \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+line segment & {∝1/𝜀} & {1} \\
+filled area & {∝𝐴/𝜀2} & {2} \\
+Cantor set & {2𝑛} pieces of size {3−𝑛} & {ln⁡2ln⁡3 ≈0.631} \\
+Koch curve & {4𝑛} pieces of size {3−𝑛} & {ln⁡4ln⁡3 ≈1.262} \\
+Baker\textquotesingle s map ({2𝑛} strips of height {𝑎𝑛}) & {2𝑛/𝑎𝑛} & {1
++ln⁡2ln⁡(1/𝑎)} \\
+\end{longtable}
+}
+
+\textbf{Cantor set:} {𝐶 =\{∑𝑐𝑘3−𝑘 :𝑐𝑘 ∈\{0,2\}\}}; uncountable (diagonal
+argument); length {→0} but uncountably many points.\\
+\textbf{Koch curve:} length {𝑆𝑛 =(4/3)𝑛𝐿0 →∞}; arc length between any
+two points is infinite.\\
+\textbf{Pointwise / correlation dimension} (for strange attractors): for
+a point {𝑥} on the attractor, {𝑁𝑥(𝜀) ∝𝜀𝑑} defines the pointwise
+dimension; averaging over {𝑥} gives {𝐶(𝜀) ∝𝜀𝑑}, the correlation
+dimension. Lorenz attractor: {𝑑 ≈2.06}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9. Quick diagnostic
+checklist}\label{quick-diagnostic-checklist}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Classify a fixed point:} compute {𝐽}; then {𝜏,Δ}; use the
+  table in §2.1. Check hyperbolicity before trusting it.
+\item
+  \textbf{Find bifurcations:} solve {𝑓 =0} and {𝑓𝑥 =0} (1D), or look for
+  tangency of nullclines (2D), or {Re 𝜆 =0} (Hopf).
+\item
+  \textbf{Show a fixed point is a nonlinear centre:} find a conserved
+  {𝐸} with a strict minimum, or compute {˙𝑟} in polar coordinates.
+\item
+  \textbf{Show no limit cycle:} potential/gradient, Lyapunov function,
+  Dulac with a clever {𝑔} (try {𝑔 =1}, {1/𝑟2}, {𝑒−𝑎𝑥}).
+\item
+  \textbf{Show a limit cycle exists:} trapping region + no fixed point
+  inside (Poincaré--Bendixson); or Poincaré map crossing the diagonal;
+  or Liénard\textquotesingle s theorem.
+\item
+  \textbf{Index:} draw a small loop, count counter-clockwise turns of
+  the arrow direction; node/centre/spiral/cycle {= +1}, saddle {= −1},
+  empty {=0}.
+\item
+  \textbf{Chaos checklist:} {𝑛 ≥3} for flows; negative divergence
+  (contraction); bounded attracting set; positive largest Lyapunov
+  exponent; aperiodic.
+\item
+  \textbf{Period doubling:} {𝑓′(𝑥∗) = −1}; new period {2𝑘}; Feigenbaum
+  {𝛿 =4.669}.
+\item
+  \textbf{Scaling/universality:} normal forms + renormalization;
+  amplitude {∼√𝑟−𝑟𝑐} at a pitchfork/Hopf, {∼√𝑟𝑐−𝑟} at a saddle-node.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Constants}\label{constants}
+
+{𝛿=4.6692016\ldots,𝛼=−2.5029\ldots,𝑟∞=3.5699456\ldots,dimCantor=ln⁡2ln⁡3,dimKoch=ln⁡4ln⁡3.}
+
+\end{document}
